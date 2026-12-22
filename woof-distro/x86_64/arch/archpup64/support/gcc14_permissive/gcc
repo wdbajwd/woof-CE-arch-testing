@@ -1,2 +1,2 @@
 #!/bin/sh
-exec /usr/bin/gcc-real -fpermissive "$@"
+exec /usr/bin/gcc-real -std=gnu17 -fpermissive "$@"
