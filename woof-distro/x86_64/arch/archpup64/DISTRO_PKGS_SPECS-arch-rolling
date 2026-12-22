@@ -150,7 +150,7 @@ no|gftp||exe,dev>null,doc,nls
 yes|ghostscript|ghostscript,libpaper,jbig2dec|exe,dev,doc,nls
 yes|git|git|exe>dev,dev,doc>dev,nls>dev
 yes|glade3|glade|exe>dev,dev,doc,nls
-yes|glib|glib2|exe,dev,doc,nls
+yes|glib|glib2,libsysprof-capture|exe,dev,doc,nls
 yes|glibc|glibc,libxcrypt,glibc-locales,tzdata,rpcsvc-proto|exe,dev,doc,nls
 yes|glibc_locales|glibc,glibc-locales,tzdata|exe,dev,doc,nls>exe| #slackware glibc-i18n- does not have enough files, need to extract from full glibc...
 yes|glibmm|glibmm|exe,dev,doc,nls
