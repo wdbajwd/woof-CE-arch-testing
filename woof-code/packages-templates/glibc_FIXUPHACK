@@ -23,3 +23,7 @@ if [ "$DISTRO_BINARY_COMPAT" = "void" ]; then
 	mv usr/lib/* ./lib
 	rm -rf usr/lib
 fi
+if [ "$DISTRO_BINARY_COMPAT" = "arch" ]; then
+	mkdir -p usr/lib64
+	ln -sf ../lib/ld-linux-x86-64.so.2 usr/lib64/ld-linux-x86-64.so.2
+fi
