@@ -1,0 +1,18 @@
+name: arch-archpup
+
+on:
+  workflow_dispatch:
+
+jobs:
+  build:
+    uses: ./.github/workflows/build.yml
+    with:
+      repo: ${{ github.repository }}
+      ref: ${{ github.ref }}
+      runner: ubuntu-24.04
+      arch: x86_64
+      compat-distro: arch
+      compat-distro-version: archpup64
+      kernel: 6.18.x
+      artifact: arch-archpup64-${{ github.run_number }}
+      retention: 16

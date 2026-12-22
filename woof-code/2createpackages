@@ -319,6 +319,7 @@ do
 		mkdir -p ${TARGET_DIR}/
 		PKGNAME="${PKGNAME%.tar.bz2}" #ex: bash-3.2
 		tar --directory=${TARGET_DIR}/ -xf ${ONEBINARYPKG}
+		rm -f ${TARGET_DIR}/.PKGINFO ${TARGET_DIR}/.MTREE ${TARGET_DIR}/.BUILDINFO ${TARGET_DIR}/.INSTALL ${TARGET_DIR}/.CHANGELOG
 		[ $? -ne 0 ] && { echo "ERROR: failed to unpack $PKGNAME"; continue; }
 		pre_process_pkg
 		;;

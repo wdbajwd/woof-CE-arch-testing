@@ -1,0 +1,33 @@
+#!/bin/sh
+# ArchPup: convert an Arch Linux pacman repo db (core.db / extra.db)
+# into the Puppy PPM/Woof-CE package database format.
+# Called by woof-code/0setup as: support/arch/arch0setup Packages-arch-core
+. ./DISTRO_SPECS
+DBFILE="${1:-$ONE_PKGLISTS_COMPAT}"
+REPO="${DBFILE#Packages-${DISTRO_BINARY_COMPAT}-}"   # core | extra
+TMPD=/tmp/archdb-$REPO
+rm -rf "$TMPD"; mkdir -p "$TMPD"
+echo "Extracting Arch '$REPO' database..."
+tar -xf "${DBFILE}pre" -C "$TMPD" || { echo "ERROR: cannot extract ${DBFILE}pre"; exit 1; }
+echo "Converting Arch '$REPO' database to Puppy format..."
+find "$TMPD" -name desc -type f | sort | while read -r d; do
+  awk -v repo="$REPO" -v arch="$DISTRO_TARGETARCH" -v cd="$DISTRO_BINARY_COMPAT" -v cr="$DISTRO_COMPAT_VERSION" '
+    /^%[A-Z0-9]+%$/ { sec=$0; next }
+    /^$/ { sec=""; next }
+    sec=="%FILENAME%" { fn=$0 }
+    sec=="%NAME%"     { name=$0 }
+    sec=="%VERSION%"  { ver=$0 }
+    sec=="%DESC%"     { desc=$0 }
+    sec=="%ISIZE%"    { size=int($0/1024) }
+    sec=="%DEPENDS%"  {
+      dep=$0; sub(/[<>=].*/, "", dep)
+      if (dep !~ /\.so$/ && dep != "") deps = deps (deps ? "," : "") "+" dep
+    }
+    END {
+      gsub(/[|,]/, " ", desc); if (desc=="") desc="no description provided"
+      pv=ver; rel=ver; sub(/-[^-]*$/, "", pv); sub(/^.*-/, "", rel)
+      printf "%s-%s|%s|%s|%s|Uncategorized|%dK|%s/os/%s|%s|%s|%s|%s|%s||\n", name, ver, name, pv, rel, size, repo, arch, fn, deps, desc, cd, cr
+    }' "$d"
+done > "$DBFILE"
+rm -rf "$TMPD"
+echo "Done: $(wc -l < "$DBFILE") packages in $DBFILE"

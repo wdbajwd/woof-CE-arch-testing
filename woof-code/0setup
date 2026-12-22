@@ -343,6 +343,9 @@ do
    #get the category...
    ${FIND_CAT} /tmp/${ONE_PKGLISTS_COMPAT}temp > $ONE_PKGLISTS_COMPAT #130126
   ;;
+  arch)
+	support/arch/arch0setup ${ONE_PKGLISTS_COMPAT}
+   ;;
   void)
 	support/void/void0setup
    ;;

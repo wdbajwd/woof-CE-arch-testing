@@ -1,0 +1,16 @@
+#One or more words that identify this distribution:
+DISTRO_NAME='ArchPup64'
+#version number of this distribution:
+DISTRO_VERSION=27.0
+#The distro whose binary packages were used to build this distribution:
+DISTRO_BINARY_COMPAT='arch'
+#Prefix for some filenames: exs: archpup64save.2fs, archpup64-27.0.sfs
+DISTRO_FILE_PREFIX='archpup64'
+#The version of the distro whose binary packages were used to build this distro:
+DISTRO_COMPAT_VERSION='rolling'
+#the kernel pet package used:
+DISTRO_KERNEL_PET='Huge_Kernel'
+DISTRO_XORG_AUTO='yes'
+DISTRO_DB_SUBNAME='archpup64'
+DISTRO_TARGETARCH='x86_64'
+NO_MULTIARCH_SYMLINK=1

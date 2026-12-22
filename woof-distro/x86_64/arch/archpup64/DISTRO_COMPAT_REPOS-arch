@@ -1,0 +1,27 @@
+#----------------------
+#PKG_DOCS_DISTRO_COMPAT - where to download the compat-distro pkgs databases from
+#---------------------
+# 1|2|3
+#   1 - domain. for testing the url.
+#   2 - full URI of the database file (pacman repo db).
+#   3 - name of db file when local and after being processed into standard format
+
+PKG_DOCS_DISTRO_COMPAT="
+z|https://geo.mirror.pkgbuild.com/core/os/${DISTRO_TARGETARCH}/core.db|Packages-${DISTRO_BINARY_COMPAT}-core
+z|https://geo.mirror.pkgbuild.com/extra/os/${DISTRO_TARGETARCH}/extra.db|Packages-${DISTRO_BINARY_COMPAT}-extra
+"
+
+#-------------------
+#REPOS_DISTRO_COMPAT - mirrors. The db "path" field is e.g. core/os/x86_64
+#-------------------
+REPOS_DISTRO_COMPAT="
+z|https://geo.mirror.pkgbuild.com|Packages-${DISTRO_BINARY_COMPAT}-*
+z|https://mirror.rackspace.com/archlinux|Packages-${DISTRO_BINARY_COMPAT}-*
+z|https://mirrors.kernel.org/archlinux|Packages-${DISTRO_BINARY_COMPAT}-*
+"
+
+#---------------
+# fix variables
+#---------------
+PKG_DOCS_DISTRO_COMPAT="$(echo "$PKG_DOCS_DISTRO_COMPAT" | sed '/^$/d' | tr '\n' ' ' | sed 's% $%%')"
+REPOS_DISTRO_COMPAT="$(echo "$REPOS_DISTRO_COMPAT" | sed '/^$/d' | tr '\n' ' ' | sed 's% $%%')"
