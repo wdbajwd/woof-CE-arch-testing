@@ -1,0 +1,2 @@
+#!/bin/sh
+exec /usr/bin/g++-real -include cstdint -fpermissive "$@"
