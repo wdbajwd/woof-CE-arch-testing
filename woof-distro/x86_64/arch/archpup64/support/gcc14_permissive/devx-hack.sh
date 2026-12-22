@@ -1,8 +1,11 @@
-echo "For arch devx: gcc permissive wrapper"
+echo "For arch devx: gcc/g++ compatibility wrappers"
 D=./sandbox3/devx/usr/bin
-if [ -f $D/gcc ] && [ ! -e $D/gcc-real ]; then
-	mv -f $D/gcc $D/gcc-real
-fi
-cp -vf ./support/gcc14_permissive/gcc $D/gcc
-chmod +x $D/gcc
+for c in gcc g++; do
+	if [ -f $D/$c ] && [ ! -e $D/$c-real ]; then
+		mv -f $D/$c $D/$c-real
+	fi
+	cp -vf ./support/gcc14_permissive/$c $D/$c
+	chmod +x $D/$c
+done
 ln -svf gcc $D/cc
+ln -svf g++ $D/c++
