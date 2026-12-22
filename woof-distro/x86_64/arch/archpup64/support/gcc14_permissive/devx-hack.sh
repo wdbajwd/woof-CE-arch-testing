@@ -1,4 +1,8 @@
-echo "For trixie devx: gcc14 permissive"
-cp -vf ./support/gcc14_permissive/gcc ./sandbox3/devx/usr/bin/
-chmod +x ./sandbox3/devx/usr/bin/gcc
-ln -svf /usr/bin/gcc ./sandbox3/devx/usr/bin/cc
+echo "For arch devx: gcc permissive wrapper"
+D=./sandbox3/devx/usr/bin
+if [ -f $D/gcc ] && [ ! -e $D/gcc-real ]; then
+	mv -f $D/gcc $D/gcc-real
+fi
+cp -vf ./support/gcc14_permissive/gcc $D/gcc
+chmod +x $D/gcc
+ln -svf gcc $D/cc
