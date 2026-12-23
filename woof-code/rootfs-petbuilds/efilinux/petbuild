@@ -5,9 +5,8 @@ download() {
 build() {
     unzip efilinux-5781d5505189169758cfa0de43ceef9049af822e.zip
     cd efilinux-5781d5505189169758cfa0de43ceef9049af822e
+    # Arch / new binutils: set only the output format, not the input format
+    sed -i 's/--target=\$(FORMAT)/-O $(FORMAT)/' Makefile
     make
-    # Arch fix: tell objcopy the input type and show what the .so is
-sed -i 's/objcopy /objcopy -I elf64-x86-64 /' Makefile
-sed -i 's|^\(efilinux.efi:.*\)$|\1\n\t@file efilinux.so \|\| true; objdump -f efilinux.so \|\| true|' Makefile
     install -D -m 644 efilinux.efi /usr/lib/efilinux/efilinux.efi
 }
