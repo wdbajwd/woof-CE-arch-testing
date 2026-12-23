@@ -7,7 +7,7 @@ download() {
 build() {
     tar -xJf claws-mail-${cmver}.tar.xz
     cd claws-mail-${cmver}
-    ./configure --prefix=/usr --disable-startup-notification --disable-notification-plugin
+    ./configure --prefix=/usr --disable-startup-notification --disable-notification-plugin --disable-vcalendar-plugin
     make install
     sed 's/^Categories=.*/Categories=Email;/' -i /usr/share/applications/claws-mail.desktop
     rm -rf /usr/lib/claws-mail/plugins/*.la /usr/lib/claws-mail/plugins/*.a /usr/include
