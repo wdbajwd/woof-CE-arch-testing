@@ -506,7 +506,7 @@ yes|vamps|vamps|exe,dev,doc,nls
 yes|viewnior|viewnior|exe,dev,doc,nls
 no|vobcopy||exe,dev,doc,nls
 no|vte2|vte290|exe,dev,doc,nls
-yes|vte3|vte3|exe,dev,doc,nls
+yes|vte3|vte3,vte-common,simdutf|exe,dev,doc,nls
 yes|vulkan-loader|vulkan-icd-loader|exe,dev,doc,nls
 yes|wayland|wayland|exe,dev,doc,nls		# added to current 200220 for mesa
 yes|wcpufreq||exe
