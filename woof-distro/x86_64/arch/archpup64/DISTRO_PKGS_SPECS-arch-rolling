@@ -162,7 +162,7 @@ no|gnome-icon-theme||exe>dev,dev,doc,nls| #too bloated for main fs so send to de
 no|gnome-menus||exe,dev,doc,nls			# petbuild
 no|gnome-mplayer||exe,dev,doc,nls
 no|gnumeric||exe,dev,doc,nls
-yes|gnutls|gnutls,nettle,p11-kit|exe,dev,doc,nls
+yes|gnutls|gnutls,nettle,p11-kit,libp11-kit,leancrypto|exe,dev,doc,nls
 no|goffice||exe,dev,doc,nls
 yes|gparted|gparted,parted|exe,dev,doc,nls
 yes|gperf|gperf|exe>dev,dev,doc,nls
