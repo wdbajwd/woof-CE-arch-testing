@@ -5,6 +5,7 @@ download() {
 build() {
     unzip -q l3afpad-16f22222116b78b7f6a6fd83289937cdaabed624.zip
     cd l3afpad-16f22222116b78b7f6a6fd83289937cdaabed624
+        sed -i "s/1\.1\[1-9\])/1.1[1-9]|1.[2-9][0-9])/" autogen.sh
     ./autogen.sh
     ./configure --prefix=/usr --disable-statistics
     make install
